@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "AI-powered professional document generator using structured templates for resumes, emails, and career communications.",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start":"node src/index.js"
   },
   "keywords": [
     "AI-powered",
@@ -12,5 +13,13 @@
     "generator"
   ],
   "author": "Siddharth Mishra",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.1.5",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0"
+  }
 }
