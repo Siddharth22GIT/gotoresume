@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Uniqly</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-gray-900 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white border-r hidden md:flex flex-col">
+    <div class="px-6 py-5 text-2xl font-bold text-indigo-600 border-b">
+      Uniqly
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-2 text-sm font-medium">
+      <a href="dashboard.html" class="block px-4 py-2 rounded-lg bg-indigo-50 text-indigo-600">
+        Dashboard
+      </a>
+      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+        Create Document
+      </a>
+      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+        My Documents
+      </a>
+      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+        Templates
+      </a>
+      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+        Settings
+      </a>
+    </nav>
+
+    <div class="px-6 py-4 border-t text-sm text-gray-500">
+      Beta Version 🚀
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Top Navbar -->
+    <header class="h-16 bg-white border-b flex items-center justify-between px-6">
+      <h1 class="text-xl font-semibold">Dashboard</h1>
+
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-600">Hi, Siddharth 👋</span>
+        <div class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-medium">
+          S
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 p-8 space-y-10">
+
+      <!-- Welcome Card -->
+      <div class="bg-white rounded-2xl shadow p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-bold">Ready to create your next document?</h2>
+          <p class="mt-2 text-gray-600">
+            Generate resumes, cover letters, job emails and more with AI.
+          </p>
+        </div>
+        <a href="#"
+          class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition">
+          + Create New Document
+        </a>
+      </div>
+
+      <!-- Quick Actions -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Quick Start</h3>
+
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
+            <h4 class="font-semibold">Resume / CV</h4>
+            <p class="mt-2 text-sm text-gray-600">Create a professional resume instantly</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
+            <h4 class="font-semibold">Cover Letter</h4>
+            <p class="mt-2 text-sm text-gray-600">Tailored letters for every job</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
+            <h4 class="font-semibold">Job Application Email</h4>
+            <p class="mt-2 text-sm text-gray-600">Perfect first impression to recruiters</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
+            <h4 class="font-semibold">HR Follow-up</h4>
+            <p class="mt-2 text-sm text-gray-600">Polite and effective follow-ups</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
+            <h4 class="font-semibold">LinkedIn About</h4>
+            <p class="mt-2 text-sm text-gray-600">Craft a strong personal brand</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
+            <h4 class="font-semibold">Referral Request</h4>
+            <p class="mt-2 text-sm text-gray-600">Ask for referrals the right way</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Recent Documents -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Recent Documents</h3>
+
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-600">
+              <tr>
+                <th class="text-left px-6 py-3">Document</th>
+                <th class="text-left px-6 py-3">Type</th>
+                <th class="text-left px-6 py-3">Created</th>
+                <th class="text-right px-6 py-3">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr class="border-t">
+                <td class="px-6 py-4 font-medium">Google Job Application</td>
+                <td class="px-6 py-4">Job Email</td>
+                <td class="px-6 py-4">2 hours ago</td>
+                <td class="px-6 py-4 text-right">
+                  <a href="#" class="text-indigo-600 hover:underline">Open</a>
+                </td>
+              </tr>
+
+              <tr class="border-t">
+                <td class="px-6 py-4 font-medium">Frontend Resume</td>
+                <td class="px-6 py-4">Resume</td>
+                <td class="px-6 py-4">Yesterday</td>
+                <td class="px-6 py-4 text-right">
+                  <a href="#" class="text-indigo-600 hover:underline">Open</a>
+                </td>
+              </tr>
+
+              <tr class="border-t">
+                <td class="px-6 py-4 font-medium">HR Follow-up Amazon</td>
+                <td class="px-6 py-4">Follow-up</td>
+                <td class="px-6 py-4">3 days ago</td>
+                <td class="px-6 py-4 text-right">
+                  <a href="#" class="text-indigo-600 hover:underline">Open</a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>
