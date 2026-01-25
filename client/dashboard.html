@@ -2,162 +2,235 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard — Uniqly</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Uniqly | Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2ff, #f5f7fb);
+      color: #222;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      height: 70px;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 50px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #4f46e5;
+      letter-spacing: 0.5px;
+    }
+
+    .logout-btn {
+      padding: 10px 18px;
+      background-color: #4f46e5;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: #f00000;
+      transform: translateY(-1px);
+    }
+
+    /* MAIN */
+    .main {
+      padding: 60px 80px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .welcome {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 50px;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    /* GRID */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 28px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.1);
+    }
+
+    .icon {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .start-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background-color: #4f46e5;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .start-btn:hover {
+      background-color: #4338ca;
+    }
+
+    /* FOOTER NOTE */
+    .coming {
+      margin-top: 60px;
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .main {
+        padding: 40px 25px;
+      }
+
+      .welcome {
+        font-size: 30px;
+      }
+    }
+  </style>
 </head>
+<body>
 
-<body class="bg-slate-50 text-gray-900 min-h-screen flex">
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">Uniqly</div>
+    <a href="http://localhost:2822/user/logout" class="logout-btn">Logout</a>
+  </div>
 
-  <!-- Sidebar -->
-  <aside class="w-64 bg-white border-r hidden md:flex flex-col">
-    <div class="px-6 py-5 text-2xl font-bold text-indigo-600 border-b">
-      Uniqly
+  <!-- MAIN DASHBOARD -->
+  <div class="main">
+    <div class="welcome">Welcome to Uniqly 🚀</div>
+    <div class="subtitle">
+      Create powerful, professional documents with AI-powered templates designed for students and working professionals.
     </div>
 
-    <nav class="flex-1 px-4 py-6 space-y-2 text-sm font-medium">
-      <a href="dashboard.html" class="block px-4 py-2 rounded-lg bg-indigo-50 text-indigo-600">
-        Dashboard
-      </a>
-      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
-        Create Document
-      </a>
-      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
-        My Documents
-      </a>
-      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
-        Templates
-      </a>
-      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-gray-100">
-        Settings
-      </a>
-    </nav>
+    <!-- DOCUMENT CARDS -->
+    <div class="cards">
 
-    <div class="px-6 py-4 border-t text-sm text-gray-500">
-      Beta Version 🚀
+      <!-- Resume / CV -->
+      <div class="card">
+        <div class="icon">📄</div>
+        <h3>Resume / CV</h3>
+        <p>Create modern, ATS-friendly resumes using structured templates and smart AI suggestions.</p>
+        <a href="#" class="start-btn">Create Resume</a>
+      </div>
+
+      <!-- Cover Letter -->
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>Cover Letter</h3>
+        <p>Generate personalized cover letters tailored to specific companies and job roles.</p>
+        <a href="#" class="start-btn">Write Cover Letter</a>
+      </div>
+
+      <!-- Job Application Email -->
+      <div class="card">
+        <div class="icon">✉️</div>
+        <h3>Job Application Email</h3>
+        <p>Craft professional job application emails that make a strong first impression.</p>
+        <a href="#" class="start-btn">Generate Email</a>
+      </div>
+
+      <!-- HR Follow-up Email -->
+      <div class="card">
+        <div class="icon">🔁</div>
+        <h3>HR Follow-up Email</h3>
+        <p>Send polite and effective follow-up emails after interviews or applications.</p>
+        <a href="#" class="start-btn">Create Follow-up</a>
+      </div>
+
+      <!-- LinkedIn About Section -->
+      <div class="card">
+        <div class="icon">💼</div>
+        <h3>LinkedIn About Section</h3>
+        <p>Write a powerful LinkedIn “About” section that highlights your skills and personality.</p>
+        <a href="#" class="start-btn">Build LinkedIn Bio</a>
+      </div>
+
+      <!-- Referral Request Email -->
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Referral Request Email</h3>
+        <p>Create respectful and effective referral request emails to expand your network.</p>
+        <a href="#" class="start-btn">Request Referral</a>
+      </div>
+
     </div>
-  </aside>
 
-  <!-- Main Area -->
-  <div class="flex-1 flex flex-col">
-
-    <!-- Top Navbar -->
-    <header class="h-16 bg-white border-b flex items-center justify-between px-6">
-      <h1 class="text-xl font-semibold">Dashboard</h1>
-
-      <div class="flex items-center gap-4">
-        <span class="text-sm text-gray-600">Hi, Siddharth 👋</span>
-        <div class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-medium">
-          S
-        </div>
-      </div>
-    </header>
-
-    <!-- Content -->
-    <main class="flex-1 p-8 space-y-10">
-
-      <!-- Welcome Card -->
-      <div class="bg-white rounded-2xl shadow p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <h2 class="text-2xl font-bold">Ready to create your next document?</h2>
-          <p class="mt-2 text-gray-600">
-            Generate resumes, cover letters, job emails and more with AI.
-          </p>
-        </div>
-        <a href="#"
-          class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition">
-          + Create New Document
-        </a>
-      </div>
-
-      <!-- Quick Actions -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Quick Start</h3>
-
-        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-
-          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
-            <h4 class="font-semibold">Resume / CV</h4>
-            <p class="mt-2 text-sm text-gray-600">Create a professional resume instantly</p>
-          </div>
-
-          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
-            <h4 class="font-semibold">Cover Letter</h4>
-            <p class="mt-2 text-sm text-gray-600">Tailored letters for every job</p>
-          </div>
-
-          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
-            <h4 class="font-semibold">Job Application Email</h4>
-            <p class="mt-2 text-sm text-gray-600">Perfect first impression to recruiters</p>
-          </div>
-
-          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
-            <h4 class="font-semibold">HR Follow-up</h4>
-            <p class="mt-2 text-sm text-gray-600">Polite and effective follow-ups</p>
-          </div>
-
-          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
-            <h4 class="font-semibold">LinkedIn About</h4>
-            <p class="mt-2 text-sm text-gray-600">Craft a strong personal brand</p>
-          </div>
-
-          <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition cursor-pointer">
-            <h4 class="font-semibold">Referral Request</h4>
-            <p class="mt-2 text-sm text-gray-600">Ask for referrals the right way</p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Recent Documents -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Recent Documents</h3>
-
-        <div class="bg-white rounded-xl shadow overflow-hidden">
-          <table class="w-full text-sm">
-            <thead class="bg-gray-50 text-gray-600">
-              <tr>
-                <th class="text-left px-6 py-3">Document</th>
-                <th class="text-left px-6 py-3">Type</th>
-                <th class="text-left px-6 py-3">Created</th>
-                <th class="text-right px-6 py-3">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-
-              <tr class="border-t">
-                <td class="px-6 py-4 font-medium">Google Job Application</td>
-                <td class="px-6 py-4">Job Email</td>
-                <td class="px-6 py-4">2 hours ago</td>
-                <td class="px-6 py-4 text-right">
-                  <a href="#" class="text-indigo-600 hover:underline">Open</a>
-                </td>
-              </tr>
-
-              <tr class="border-t">
-                <td class="px-6 py-4 font-medium">Frontend Resume</td>
-                <td class="px-6 py-4">Resume</td>
-                <td class="px-6 py-4">Yesterday</td>
-                <td class="px-6 py-4 text-right">
-                  <a href="#" class="text-indigo-600 hover:underline">Open</a>
-                </td>
-              </tr>
-
-              <tr class="border-t">
-                <td class="px-6 py-4 font-medium">HR Follow-up Amazon</td>
-                <td class="px-6 py-4">Follow-up</td>
-                <td class="px-6 py-4">3 days ago</td>
-                <td class="px-6 py-4 text-right">
-                  <a href="#" class="text-indigo-600 hover:underline">Open</a>
-                </td>
-              </tr>
-
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </main>
+    <div class="coming">
+      More AI-powered document tools coming soon… 🔥
+    </div>
   </div>
 
 </body>

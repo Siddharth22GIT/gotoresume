@@ -1,149 +1,204 @@
 # 🚀 Uniqly
 
-**AI-powered professional document generator**
+**AI-powered professional document platform (Beta)**
 
-Uniqly helps students and working professionals instantly create **ready-to-send professional documents** using **intelligent templates + AI** — not guides, not examples, but final outputs.
+Uniqly is a career-focused SaaS platform that helps students and working professionals create **high-quality professional documents** using **structured templates + AI** — fast, consistent, and ready to send.
 
 ---
 
 ## ✨ What is Uniqly?
 
-Writing professional documents is a silent struggle across every career stage — from students to senior professionals.
+Writing resumes, cover letters, and professional emails is stressful and time-consuming.
 
 Uniqly solves this by:
 
-* collecting minimal user context
-* applying structured, professional templates
-* using AI to generate **polished, professional documents**
+- collecting minimal user context  
+- applying structured, professional templates  
+- using AI (coming soon) to generate **polished, job-ready documents**
 
 > **Context in → Professional document out.**
 
+No guides.  
+No samples.  
+Just final, usable documents.
+
 ---
 
-## 🎯 Beta Scope
+## 🎯 Current Beta Scope
 
-Uniqly is currently in **beta**, focusing on high-impact documents:
+Uniqly currently supports the following document categories (UI ready):
 
-* Resume / CV
-* Cover Letter
-* Job Application Email
-* HR / Recruiter Follow-up Email
-* LinkedIn “About” Section
-* Internship / Referral Request Email
+- Resume / CV  
+- Cover Letter  
+- Job Application Email  
+- HR / Recruiter Follow-up Email  
+- LinkedIn “About” Section  
+- Referral Request Email  
 
 More document types will be added progressively.
 
 ---
 
-## 🧠 How It Works
+## 🔐 Authentication (Completed)
 
-1. User selects a document type
-2. User provides role-specific context (skills, experience, tone, etc.)
-3. Uniqly applies a structured template
-4. AI generates a **ready-to-send document**
-5. User can edit, regenerate, copy, or save
+Uniqly has a fully working authentication system:
 
-No long explanations.
-No trial-and-error writing.
-Just professional output.
+- Google OAuth 2.0 login & signup  
+- Secure sessions using Passport.js  
+- MongoDB user storage  
+- Dashboard access after login  
+- Logout functionality  
+
+This forms the foundation for personalized documents and saved history.
+
+---
+
+## 🧠 How It Will Work (Upcoming Flow)
+
+1. User logs in with Google  
+2. User selects a document type from the dashboard  
+3. User provides role-specific context (skills, experience, tone, etc.)  
+4. Uniqly applies a structured template  
+5. AI generates a **ready-to-send professional document**  
+6. User can edit, regenerate, copy, or save  
 
 ---
 
 ## 🏗️ Tech Stack
 
-**Frontend**
+### Frontend (Current)
 
-* React
-* Tailwind CSS
+- HTML  
+- CSS  
+- Vanilla JavaScript  
 
-**Backend**
+*(React + Tailwind planned in next phase)*  
 
-* Node.js
-* Express.js
+### Backend
 
-**Database**
+- Node.js  
+- Express.js  
+- Passport.js (Google OAuth)  
 
-* MongoDB
+### Database
 
-**AI Layer**
+- MongoDB Atlas  
 
-* LLM (OpenAI or equivalent)
-* Prompt + Template hybrid engine
+### Authentication
 
----
+- Google OAuth 2.0  
+- Express Sessions  
 
-## 🧩 Core Architecture
+### AI Layer (Planned)
 
-Uniqly uses a **template-first AI approach**:
-
-* Templates define structure and tone
-* AI fills, adapts, and personalizes content
-* Outputs remain consistent and professional
-
-This avoids random or low-quality AI responses.
+- OpenAI / LLM API  
+- Template + Prompt hybrid engine  
 
 ---
 
-## 📂 Project Structure (High-Level)
+## 📂 Current Project Structure
 
-```
 uniqly/
-├── client/        # React frontend
-├── server/        # Express backend
-│   ├── routes/
-│   ├── controllers/
-│   ├── services/
-│   │   └── aiEngine.js
-│   ├── models/
-│   └── templates/
-├── README.md
-```
+├── client/ # Static frontend
+│ ├── index.html
+│ ├── login.html
+│ ├── signup.html
+│ └── dashboard.html
+│
+├── server/ # Express backend
+│ ├── .env # Environment variables (ignored by git)
+│ ├── package.json
+│ └── src/
+│ ├── index.js # Bootstrap (loads env first)
+│ ├── server.js # Server entry
+│ ├── app.js # Express + sessions + passport
+│ │
+│ ├── config/
+│ │ ├── db.js
+│ │ └── passport.js
+│ │
+│ ├── routes/
+│ │ ├── auth.routes.js
+│ │ └── user.routes.js
+│ │
+│ └── models/
+│ └── User.model.js
+│
+└── README.md
 
----
+### 🔐 Security Notes
 
-## 🔐 Beta Usage Limits
+.env is ignored using .gitignore
 
-To ensure stability and cost control:
+Google secrets are never committed
 
-* Limited document generations per user
-* Regenerations count as usage
-* Limits will evolve post-beta
+Sessions are securely handled using Passport + Express Session
 
----
+### 🚧 Roadmap
+## Phase 1 – Beta (Current)
 
-## 🚧 Roadmap
+✅ Google OAuth authentication
 
-**Beta**
+✅ User database (MongoDB)
 
-* Core document generation
-* User history
-* Context-aware templates
+✅ Professional dashboard UI
 
-**Post-Beta**
+⏳ Protect dashboard route
 
-* Resume upload & parsing
-* Advanced tone controls
-* Multi-language support
-* PDF / DOCX exports
-* Team & enterprise support
-* Browser extension
+⏳ Display user profile (name, avatar)
 
----
+## Phase 2 – Core Product
 
-## 🤝 Contributing
+Resume / Email / Cover Letter generators
 
-Uniqly is in early development.
-Contributions, feedback, and suggestions are welcome.
+Context input forms
 
-1. Fork the repository
-2. Create a feature branch
-3. Submit a pull request
+Template system
 
----
+AI integration (OpenAI / LLM)
 
-## 📌 Vision
+Save generated documents
+
+User history dashboard
+
+## Phase 3 – Advanced
+
+Resume upload & parsing
+
+PDF / DOCX export
+
+Tone & style controls
+
+Multi-language support
+
+Chrome extension
+
+Team & enterprise features
+
+### 📌 Vision
 
 Uniqly is not a writing guide.
 
-It is a **professional output engine** — built to support people throughout their entire career.
+It is a professional output engine — designed to support people across their entire career journey.
 
+From first internship…
+to job switches…
+to senior leadership.
+
+### 🤝 Contributing
+
+Uniqly is in early development.
+
+Feedback, ideas, and contributions are welcome.
+
+Fork the repo
+
+Create a feature branch
+
+Submit a pull request
+
+### 🧠 Founder Note
+
+This project is being built step-by-step as a real startup product —
+focusing first on authentication, structure, and reliability,
+before scaling into full AI document generation.
