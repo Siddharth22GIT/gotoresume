@@ -96,36 +96,6 @@ This forms the foundation for personalized documents and saved history.
 
 ---
 
-## 📂 Current Project Structure
-
-uniqly/
-├── client/ # Static frontend
-│ ├── index.html
-│ ├── login.html
-│ ├── signup.html
-│ └── dashboard.html
-│
-├── server/ # Express backend
-│ ├── .env # Environment variables (ignored by git)
-│ ├── package.json
-│ └── src/
-│ ├── index.js # Bootstrap (loads env first)
-│ ├── server.js # Server entry
-│ ├── app.js # Express + sessions + passport
-│ │
-│ ├── config/
-│ │ ├── db.js
-│ │ └── passport.js
-│ │
-│ ├── routes/
-│ │ ├── auth.routes.js
-│ │ └── user.routes.js
-│ │
-│ └── models/
-│ └── User.model.js
-│
-└── README.md
-
 ### 🔐 Security Notes
 
 .env is ignored using .gitignore
