@@ -175,7 +175,7 @@ Chrome extension
 
 Team & enterprise features
 
-### 📌 Vision
+## 📌 Vision
 
 Uniqly is not a writing guide.
 
@@ -185,7 +185,7 @@ From first internship…
 to job switches…
 to senior leadership.
 
-### 🤝 Contributing
+## 🤝 Contributing
 
 Uniqly is in early development.
 
@@ -197,7 +197,7 @@ Create a feature branch
 
 Submit a pull request
 
-### 🧠 Founder Note
+## 🧠 Founder Note
 
 This project is being built step-by-step as a real startup product —
 focusing first on authentication, structure, and reliability,
