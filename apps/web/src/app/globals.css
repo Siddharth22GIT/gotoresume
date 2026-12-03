@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-poppins: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: #08080a;
+  color: #f5f5f5;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.bg-gotocodes-grid {
+  background-color: #08080a;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Realistic Helicopter Entry + Continuous Hover */
+@keyframes heliFlyIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(75vw, -28px, 0) rotate(-7deg) scale(0.92);
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-12px, 6px, 0) rotate(2.5deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes heliHover {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes rotorSpin {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(0.15);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  75% {
+    transform: scaleX(0.15);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tailRotorSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes resumeSway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.animate-heli-stage {
+  animation:
+    heliFlyIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    heliHover 3.8s ease-in-out 2.2s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-main-rotor {
+  transform-origin: 245px 62px;
+  animation: rotorSpin 0.14s linear infinite;
+}
+
+.animate-tail-rotor {
+  transform-origin: 438px 78px;
+  animation: tailRotorSpin 0.18s linear infinite;
+}
+
+.animate-resume-sway {
+  transform-origin: 235px 158px;
+  animation: resumeSway 3.4s ease-in-out infinite;
+}

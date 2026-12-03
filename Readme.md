@@ -1,174 +1,58 @@
-# 🚀 Uniqly
+# 🚀 gotoresume
 
-**AI-powered professional document platform (Beta)**
+**Role-Precision ATS Resume Checker & Career Intelligence**
 
-Uniqly is a career-focused SaaS platform that helps students and working professionals create **high-quality professional documents** using **structured templates + AI** — fast, consistent, and ready to send.
-
----
-
-## ✨ What is Uniqly?
-
-Writing resumes, cover letters, and professional emails is stressful and time-consuming.
-
-Uniqly solves this by:
-
-- collecting minimal user context  
-- applying structured, professional templates  
-- using AI (coming soon) to generate **polished, job-ready documents**
-
-> **Context in → Professional document out.**
-
-No guides.  
-No samples.  
-Just final, usable documents.
+`gotoresume` helps candidates optimize their CVs/resumes for specific target roles with deep ATS scoring, actionable bullet rewrites, and saved profile resumes.
 
 ---
 
-## 🎯 Current Beta Scope
+## ✨ Key Features
 
-Uniqly currently supports the following document categories (UI ready):
-
-- Resume / CV  
-- Cover Letter  
-- Job Application Email  
-- HR / Recruiter Follow-up Email  
-- LinkedIn “About” Section  
-- Referral Request Email  
-
-More document types will be added progressively.
-
----
-
-## 🔐 Authentication (Completed)
-
-Uniqly has a fully working authentication system:
-
-- Google OAuth 2.0 login & signup  
-- Secure sessions using Passport.js  
-- MongoDB user storage  
-- Dashboard access after login  
-- Logout functionality  
-
-This forms the foundation for personalized documents and saved history.
+- **Role-Based ATS Scoring Engine (`@gotoresume/ats-engine`)**:
+  - Evaluates resumes across **Keyword & Skill Match**, **Impact & Quantifiable Metrics**, **Formatting & Parseability**, and **Role Alignment**.
+  - Supports deterministic deep parsing + **Groq LLM** (`llama-3.3-70b-versatile`) for intelligent role-specific suggestions and STAR/XYZ bullet rewrites.
+- **Saved Profile Resume (`/profile`)**:
+  - Upload your CV once and keep it saved on your profile so you never have to re-upload on subsequent logins — click **Update Resume** only when you want to replace it.
+- **Freemium Credits & INR Top-Ups**:
+  - **3 Free ATS Checks** on signup.
+  - Recharge anytime with **₹99 (+5 checks)** or **₹149 (+10 checks)** via Razorpay (or built-in demo checkout when Razorpay keys are omitted).
+- **Auth + Brevo OTP Password Reset**:
+  - Email/password signup & login with HTTP-only JWT sessions, plus **Forgot Password** with 6-digit OTP delivery via **Brevo**.
 
 ---
 
-## 🧠 How It Will Work (Upcoming Flow)
+## 🏗️ Monorepo Structure (Vercel-Only Deployment)
 
-1. User logs in with Google  
-2. User selects a document type from the dashboard  
-3. User provides role-specific context (skills, experience, tone, etc.)  
-4. Uniqly applies a structured template  
-5. AI generates a **ready-to-send professional document**  
-6. User can edit, regenerate, copy, or save  
-
----
-
-## 🏗️ Tech Stack
-
-### Frontend (Current)
-
-- HTML  
-- CSS  
-- Vanilla JavaScript  
-
-*(React + Tailwind planned in next phase)*  
-
-### Backend
-
-- Node.js  
-- Express.js  
-- Passport.js (Google OAuth)  
-
-### Database
-
-- MongoDB Atlas  
-
-### Authentication
-
-- Google OAuth 2.0  
-- Express Sessions  
-
-### AI Layer (Planned)
-
-- OpenAI / LLM API  
-- Template + Prompt hybrid engine  
+```text
+├── apps/
+│   └── web/                  # Next.js 15 App Router (UI + Serverless API Routes)
+├── packages/
+│   ├── ats-engine/           # Deterministic + Groq hybrid ATS & shortlisted resume parser
+│   └── shared/               # Shared TypeScript types, role definitions & credit packs
+├── vercel.json               # Vercel monorepo build configuration
+└── .env.example              # Environment variables template
+```
 
 ---
 
-### 🔐 Security Notes
+## ⚙️ Environment Variables
 
-.env is ignored using .gitignore
+Copy `.env.example` to `.env.local` (or configure in Vercel Project Settings):
 
-Google secrets are never committed
+- `MONGODB_URI` — MongoDB Atlas connection string *(optional locally; falls back to `.data/db.json` if omitted)*
+- `JWT_SECRET` — Secret key for signing session cookies
+- `GROQ_API_KEY` — Groq API key for AI bullet rewrites & deep resume intelligence
+- `BREVO_API_KEY` & `BREVO_SENDER_EMAIL` — For sending Forgot Password OTP emails
+- `ADMIN_SECRET` — Secret key for `/admin` shortlisted resume uploads
+- `RAZORPAY_KEY_ID` & `RAZORPAY_KEY_SECRET` — Optional live INR payments (uses sandbox checkout if omitted)
 
-Sessions are securely handled using Passport + Express Session
+---
 
-### 🚧 Roadmap
-## Phase 1 – Beta (Current)
+## 🛠️ Local Development
 
-✅ Google OAuth authentication
+```bash
+npm install
+npm run dev
+```
 
-✅ User database (MongoDB)
-
-✅ Professional dashboard UI
-
-⏳ Protect dashboard route
-
-⏳ Display user profile (name, avatar)
-
-## Phase 2 – Core Product
-
-Resume / Email / Cover Letter generators
-
-Context input forms
-
-Template system
-
-AI integration (OpenAI / LLM)
-
-Save generated documents
-
-User history dashboard
-
-## Phase 3 – Advanced
-
-Resume upload & parsing
-
-PDF / DOCX export
-
-Tone & style controls
-
-Multi-language support
-
-Chrome extension
-
-Team & enterprise features
-
-## 📌 Vision
-
-Uniqly is not a writing guide.
-
-It is a professional output engine — designed to support people across their entire career journey.
-
-From first internship…
-to job switches…
-to senior leadership.
-
-## 🤝 Contributing
-
-Uniqly is in early development.
-
-Feedback, ideas, and contributions are welcome.
-
-Fork the repo
-
-Create a feature branch
-
-Submit a pull request
-
-## 🧠 Founder Note
-
-This project is being built step-by-step as a real startup product —
-focusing first on authentication, structure, and reliability,
-before scaling into full AI document generation.
+Open [http://localhost:3000](http://localhost:3000).
