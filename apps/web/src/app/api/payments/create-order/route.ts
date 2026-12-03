@@ -61,6 +61,9 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error('Create order error:', err);
-    return NextResponse.json({ error: 'Failed to initiate checkout.' }, { status: 500 });
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Failed to initiate checkout.' },
+      { status: 500 }
+    );
   }
 }

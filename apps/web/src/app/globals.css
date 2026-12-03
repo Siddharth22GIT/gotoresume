@@ -115,3 +115,20 @@ body {
   transform-origin: 235px 158px;
   animation: resumeSway 3.4s ease-in-out infinite;
 }
+
+.animate-real-rotor {
+  animation: rotorSpin 0.14s linear infinite;
+}
+
+.animate-real-rotor-fast {
+  animation: rotorSpin 0.09s linear infinite;
+}
+
+.animate-spin-fast {
+  animation: tailRotorSpin 0.22s linear infinite;
+}
+
+.animate-real-resume-sway {
+  transform-origin: top center;
+  animation: resumeSway 3.6s ease-in-out infinite;
+}

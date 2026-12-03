@@ -130,8 +130,8 @@ export default function HomePage() {
 
       {/* FIRST VIEW HERO SECTION: Left copy + Right Helicopter flying in carrying a resume */}
       <section className="relative overflow-hidden border-b border-white/10">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
-          <div className="z-10 space-y-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
+          <div className="z-10 space-y-6 lg:col-span-5">
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[58px] lg:leading-[1.06]">
               Prepare Job-Ready Resumes.
             </h1>
@@ -176,7 +176,7 @@ export default function HomePage() {
           </div>
 
           {/* Right Half: Helicopter flying in from right and hovering in air */}
-          <div className="relative z-10 flex items-center justify-center">
+          <div className="relative z-10 flex items-center justify-center lg:col-span-7">
             <HelicopterHero />
           </div>
         </div>

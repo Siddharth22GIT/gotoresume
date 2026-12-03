@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -18,7 +18,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#08080a] font-sans text-neutral-100 antialiased selection:bg-white/20 selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#08080a] font-sans text-neutral-100 antialiased selection:bg-white/20 selection:text-white"
+      >
         {children}
       </body>
     </html>

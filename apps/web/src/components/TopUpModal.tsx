@@ -63,7 +63,14 @@ export function TopUpModal({ open, checksRemaining, onClose, onSuccess }: TopUpM
             document.body.appendChild(script);
           });
         }
-        const RazorpayCtor = (window as unknown as { Razorpay: new (opts: Record<string, unknown>) => { open: () => void } }).Razorpay;
+        const RazorpayCtor = (
+          window as unknown as {
+            Razorpay: new (opts: Record<string, unknown>) => {
+              open: () => void;
+              on?: (event: string, cb: (resp: { error?: { description?: string } }) => void) => void;
+            };
+          }
+        ).Razorpay;
         const rzp = new RazorpayCtor({
           key: orderData.keyId,
           amount: orderData.amount,
@@ -87,13 +94,23 @@ export function TopUpModal({ open, checksRemaining, onClose, onSuccess }: TopUpM
             });
             const verifyData = await verifyRes.json();
             if (verifyRes.ok) {
+              setSuccessMsg(`+${verifyData.checksAdded} ATS checks added to your balance!`);
               onSuccess(verifyData.user);
-              onClose();
+              setTimeout(() => {
+                setSuccessMsg(null);
+                onClose();
+              }, 1100);
             } else {
               setError(verifyData.error || 'Payment verification failed');
             }
           },
-          theme: { color: '#4f46e5' },
+          modal: {
+            ondismiss: () => setLoadingPack(null),
+          },
+          theme: { color: '#111115' },
+        });
+        rzp.on?.('payment.failed', (resp) => {
+          setError(resp?.error?.description || 'Razorpay payment failed. Please try again.');
         });
         rzp.open();
       }
