@@ -286,16 +286,13 @@ async function buildDefaultAdminRecord(): Promise<UserRecord> {
   };
 }
 
-async function ensureMongo(): Promise<boolean> {
+export async function ensureMongo(): Promise<boolean> {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) return false;
   if (mongoConnected && mongoose.connection.readyState === 1) return true;
   await mongoose.connect(uri, { bufferCommands: false });
   mongoConnected = true;
-  const count = await ShortlistedModel.countDocuments();
-  if (count === 0) {
-    await ShortlistedModel.insertMany(SEED_SHORTLISTED);
-  }
+  console.log('[gotoresume] MongoDB connected');
   if (!adminSeeded) {
     const existingAdmin = await UserModel.findOne({ email: 'admin@gotoresume.dev' }).lean();
     if (!existingAdmin) {

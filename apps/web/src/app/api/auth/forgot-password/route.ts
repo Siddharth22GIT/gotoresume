@@ -19,11 +19,10 @@ export async function POST(req: Request) {
 
     const user = await db.findUserByEmail(parsed.data.email);
     if (!user) {
-      // Avoid user enumeration while still being clear in dev
-      return NextResponse.json({
-        ok: true,
-        message: 'If this email is registered, an OTP has been sent.',
-      });
+      return NextResponse.json(
+        { error: 'No account found with this email address. Please sign up first.' },
+        { status: 404 }
+      );
     }
 
     const otp = crypto.randomInt(100000, 999999).toString();

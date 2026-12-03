@@ -41,8 +41,10 @@ export async function sendBrevoOtpEmail(params: {
 
     if (!res.ok) {
       const errText = await res.text();
+      console.error('[gotoresume] Brevo API error:', res.status, errText);
       return { sent: false, mode: 'brevo', error: errText };
     }
+    console.log(`[gotoresume] Brevo OTP email sent to ${params.toEmail}`);
     return { sent: true, mode: 'brevo' };
   } catch (err) {
     return {

@@ -15,8 +15,8 @@ interface NavbarProps {
 export function Navbar({ user, onOpenAuth, onOpenTopUp, onLogout }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#08080a]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="/" className="text-lg font-extrabold tracking-tight text-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
+        <Link href="/" className="shrink-0 text-base font-extrabold tracking-tight text-white sm:text-lg">
           gotoresume
         </Link>
 
@@ -26,14 +26,14 @@ export function Navbar({ user, onOpenAuth, onOpenTopUp, onLogout }: NavbarProps)
             href="https://gotocodes.vercel.app"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#121216] px-4 py-1.5 font-poppins text-xs font-medium text-neutral-200 hover:border-white/30 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#121216] px-2.5 py-1.5 font-poppins text-[11px] font-medium text-neutral-200 hover:border-white/30 hover:text-white transition-colors sm:gap-1.5 sm:px-4 sm:text-xs"
           >
             GotoCodes
             <ExternalLink className="h-3 w-3 opacity-70" />
           </a>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           {user ? (
             <>
               <button
@@ -69,15 +69,15 @@ export function Navbar({ user, onOpenAuth, onOpenTopUp, onLogout }: NavbarProps)
             <>
               <button
                 onClick={() => onOpenAuth('login')}
-                className="px-3 py-2 font-poppins text-xs font-medium text-neutral-300 hover:text-white transition-colors"
+                className="px-2 py-1.5 font-poppins text-[11px] font-medium text-neutral-300 hover:text-white transition-colors sm:px-3 sm:py-2 sm:text-xs"
               >
                 Log in
               </button>
               <button
                 onClick={() => onOpenAuth('signup')}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-bold text-black hover:bg-neutral-200 transition-colors"
+                className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-black hover:bg-neutral-200 transition-colors sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
               >
-                <Zap className="h-3.5 w-3.5" />
+                <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 Join now
               </button>
             </>

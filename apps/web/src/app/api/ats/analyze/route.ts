@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     if (user.checksRemaining <= 0) {
       return NextResponse.json(
         {
-          error: 'Your ATS check balance is exhausted. Top up 5 checks (₹99) or 10 checks (₹149) to continue.',
+          error: 'Your ATS check balance is exhausted. Top up 5 checks (₹149) to continue.',
           code: 'INSUFFICIENT_CHECKS',
           checksRemaining: 0,
         },

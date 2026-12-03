@@ -28,32 +28,28 @@ body {
   background-size: 48px 48px;
 }
 
-/* Realistic Helicopter Entry + Continuous Hover */
-@keyframes heliFlyIn {
+/* Smooth GPU-composited Helicopter Entry + Continuous Hover (no handoff snap) */
+@keyframes heliArrive {
   0% {
     opacity: 0;
-    transform: translate3d(75vw, -28px, 0) rotate(-7deg) scale(0.92);
+    transform: translate3d(55vw, -16px, 0) rotate(-4deg);
   }
-  15% {
+  18% {
     opacity: 1;
-  }
-  75% {
-    opacity: 1;
-    transform: translate3d(-12px, 6px, 0) rotate(2.5deg) scale(1);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
 
-@keyframes heliHover {
+@keyframes heliFloat {
   0%,
   100% {
-    transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+    transform: translate3d(0, 0px, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(0, -14px, 0) rotate(1.1deg);
+    transform: translate3d(0, -12px, 0) rotate(0.9deg);
   }
 }
 
@@ -61,14 +57,8 @@ body {
   0% {
     transform: scaleX(1);
   }
-  25% {
-    transform: scaleX(0.15);
-  }
   50% {
-    transform: scaleX(-1);
-  }
-  75% {
-    transform: scaleX(0.15);
+    transform: scaleX(0.18);
   }
   100% {
     transform: scaleX(1);
@@ -87,48 +77,42 @@ body {
 @keyframes resumeSway {
   0%,
   100% {
-    transform: rotate(-2.4deg);
+    transform: rotate(-1.8deg);
   }
   50% {
-    transform: rotate(2.2deg);
+    transform: rotate(1.8deg);
   }
 }
 
-.animate-heli-stage {
-  animation:
-    heliFlyIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    heliHover 3.8s ease-in-out 2.2s infinite;
+.animate-heli-arrive {
+  animation: heliArrive 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
-.animate-main-rotor {
-  transform-origin: 245px 62px;
-  animation: rotorSpin 0.14s linear infinite;
-}
-
-.animate-tail-rotor {
-  transform-origin: 438px 78px;
-  animation: tailRotorSpin 0.18s linear infinite;
-}
-
-.animate-resume-sway {
-  transform-origin: 235px 158px;
-  animation: resumeSway 3.4s ease-in-out infinite;
+.animate-heli-float {
+  animation: heliFloat 3.6s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .animate-real-rotor {
   animation: rotorSpin 0.14s linear infinite;
+  will-change: transform;
 }
 
 .animate-real-rotor-fast {
   animation: rotorSpin 0.09s linear infinite;
+  will-change: transform;
 }
 
 .animate-spin-fast {
   animation: tailRotorSpin 0.22s linear infinite;
+  will-change: transform;
 }
 
 .animate-real-resume-sway {
   transform-origin: top center;
   animation: resumeSway 3.6s ease-in-out infinite;
+  will-change: transform;
 }

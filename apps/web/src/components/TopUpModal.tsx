@@ -18,7 +18,7 @@ export function TopUpModal({ open, checksRemaining, onClose, onSuccess }: TopUpM
 
   if (!open) return null;
 
-  async function handleBuy(packId: 'pack_5' | 'pack_10') {
+  async function handleBuy(packId: 'pack_5') {
     setError(null);
     setSuccessMsg(null);
     setLoadingPack(packId);
@@ -123,7 +123,7 @@ export function TopUpModal({ open, checksRemaining, onClose, onSuccess }: TopUpM
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-xl rounded-2xl border border-white/10 bg-[#0e0e12] p-6 shadow-2xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#0e0e12] p-6 shadow-2xl">
         <button
           onClick={onClose}
           className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
@@ -154,15 +154,11 @@ export function TopUpModal({ open, checksRemaining, onClose, onSuccess }: TopUpM
           </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           {CREDIT_PACKS.map((pack) => (
             <div
               key={pack.id}
-              className={`relative flex flex-col justify-between rounded-2xl border p-5 transition-all ${
-                pack.id === 'pack_10'
-                  ? 'border-white/30 bg-[#15151b]'
-                  : 'border-white/10 bg-[#121217]'
-              }`}
+              className="relative flex flex-col justify-between rounded-2xl border border-white/25 bg-[#15151b] p-5 transition-all"
             >
               {pack.badge && (
                 <span className="absolute -top-2.5 right-4 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-black">
@@ -181,11 +177,7 @@ export function TopUpModal({ open, checksRemaining, onClose, onSuccess }: TopUpM
               <button
                 onClick={() => handleBuy(pack.id)}
                 disabled={loadingPack !== null}
-                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition-colors ${
-                  pack.id === 'pack_10'
-                    ? 'bg-white text-black hover:bg-neutral-200'
-                    : 'border border-white/15 bg-[#1b1b22] text-white hover:bg-white/10'
-                }`}
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-xs font-semibold text-black hover:bg-neutral-200 transition-colors"
               >
                 {loadingPack === pack.id ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

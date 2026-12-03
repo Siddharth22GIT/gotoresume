@@ -117,7 +117,7 @@ export default function HomePage() {
         : 'text-amber-400 border-amber-500/40 bg-amber-500/10';
 
   return (
-    <div className="min-h-screen bg-gotocodes-grid text-neutral-100">
+    <div className="min-h-screen overflow-x-hidden bg-gotocodes-grid text-neutral-100">
       <Navbar
         user={user}
         onOpenAuth={(tab = 'signup') => {
@@ -354,7 +354,7 @@ export default function HomePage() {
             {/* ATS Results Dashboard */}
             <div className="lg:col-span-7">
               {analysis ? (
-                <div className="space-y-5 rounded-2xl border border-white/10 bg-[#0e0e12] p-6 shadow-xl">
+                <div className="space-y-5 rounded-2xl border border-white/10 bg-[#0e0e12] p-4 font-poppins shadow-xl sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
                     <div>
                       <div className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-400">
@@ -447,14 +447,14 @@ export default function HomePage() {
                   {/* Critical Fixes & Intelligent Suggestions */}
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="rounded-xl border border-white/10 bg-[#141419] p-4">
-                      <h4 className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-rose-300">
+                      <h4 className="flex items-center gap-1.5 font-poppins text-xs font-bold uppercase tracking-wider text-rose-300">
                         <AlertTriangle className="h-3.5 w-3.5" />
                         What Could Be Better
                       </h4>
-                      <ul className="mt-2.5 space-y-2 text-xs text-neutral-300">
+                      <ul className="mt-2.5 space-y-2 font-poppins text-xs leading-relaxed text-neutral-300">
                         {analysis.criticalFixes.map((fix, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />
                             <span>{fix}</span>
                           </li>
                         ))}
@@ -462,14 +462,14 @@ export default function HomePage() {
                     </div>
 
                     <div className="rounded-xl border border-white/10 bg-[#141419] p-4">
-                      <h4 className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-white">
+                      <h4 className="flex items-center gap-1.5 font-poppins text-xs font-bold uppercase tracking-wider text-white">
                         <Wand2 className="h-3.5 w-3.5" />
                         Intelligent Suggestions ({analysis.roleTitle})
                       </h4>
-                      <ul className="mt-2.5 space-y-2 text-xs text-neutral-300">
+                      <ul className="mt-2.5 space-y-2 font-poppins text-xs leading-relaxed text-neutral-300">
                         {analysis.intelligentSuggestions.map((sug, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
                             <span>{sug}</span>
                           </li>
                         ))}
@@ -479,14 +479,14 @@ export default function HomePage() {
 
                   {/* Bullet Rewrites */}
                   {analysis.bulletImprovements.length > 0 && (
-                    <div className="rounded-xl border border-white/10 bg-[#141419] p-4">
-                      <h4 className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <div className="rounded-xl border border-white/10 bg-[#141419] p-4 font-poppins">
+                      <h4 className="flex items-center gap-1.5 font-poppins text-xs font-bold uppercase tracking-wider text-cyan-300">
                         <Target className="h-3.5 w-3.5" />
                         High-Impact Bullet Rewrites
                       </h4>
                       <div className="mt-3 space-y-3">
                         {analysis.bulletImprovements.map((b, i) => (
-                          <div key={i} className="rounded-lg border border-white/10 bg-[#0a0a0d] p-3 text-xs">
+                          <div key={i} className="break-words rounded-lg border border-white/10 bg-[#0a0a0d] p-3 text-xs leading-relaxed">
                             <div className="text-neutral-400 line-through">{b.original}</div>
                             <div className="mt-1.5 font-medium text-emerald-300">→ {b.improved}</div>
                             <div className="mt-1 text-[11px] text-neutral-400">{b.reason}</div>

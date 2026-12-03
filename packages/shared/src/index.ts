@@ -11,7 +11,7 @@ export interface RoleDefinition {
 }
 
 export interface CreditPack {
-  id: 'pack_5' | 'pack_10';
+  id: 'pack_5';
   name: string;
   priceInr: number;
   checks: number;
@@ -22,18 +22,11 @@ export interface CreditPack {
 export const CREDIT_PACKS: CreditPack[] = [
   {
     id: 'pack_5',
-    name: 'Booster Pack',
-    priceInr: 99,
-    checks: 5,
-    description: 'Add 5 full ATS & role-intelligence checks to your balance.',
-  },
-  {
-    id: 'pack_10',
-    name: 'Pro Career Pack',
+    name: 'ATS Booster Pack',
     priceInr: 149,
-    checks: 10,
-    badge: 'Best Value • ₹14.9/check',
-    description: 'Add 10 full ATS & role-intelligence checks to your balance.',
+    checks: 5,
+    badge: '5 Full ATS Checks',
+    description: 'Add 5 full ATS & role-intelligence checks to your balance.',
   },
 ];
 
