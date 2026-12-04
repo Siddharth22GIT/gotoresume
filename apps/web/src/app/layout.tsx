@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'gotoresume — Role-Based ATS Resume Checker & Career Intelligence',
+  title: 'GotoResume',
   description:
-    'Get precision ATS scores, role-tailored AI suggestions, and learn from shortlisted resumes at top companies.',
+    'Get precision ATS scores, role-tailored AI suggestions, and build job-ready resumes.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

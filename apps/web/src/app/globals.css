@@ -116,3 +116,68 @@ body {
   animation: resumeSway 3.6s ease-in-out infinite;
   will-change: transform;
 }
+
+/* Shiny flash shimmer passing across GotoCodes text & button */
+@keyframes textShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes btnFlash {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #a3a3a3 0%,
+    #a3a3a3 38%,
+    #ffffff 50%,
+    #a3a3a3 62%,
+    #a3a3a3 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 2.8s linear infinite;
+}
+
+.animate-btn-flash {
+  animation: btnFlash 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle, crisp diagonal meteor streaks */
+@keyframes meteorFall {
+  0% {
+    opacity: 0;
+    transform: rotate(-35deg) translate3d(0, 0, 0);
+  }
+  5% {
+    opacity: 0.78;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  38%,
+  100% {
+    opacity: 0;
+    transform: rotate(-35deg) translate3d(-700px, 0, 0);
+  }
+}
+
+.animate-meteor {
+  animation: meteorFall 5.5s linear infinite;
+  will-change: transform, opacity;
+}

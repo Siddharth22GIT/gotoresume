@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  ExternalLink,
   FileText,
   Loader2,
   RefreshCw,
@@ -19,6 +20,7 @@ import { HelicopterHero } from '@/components/HelicopterHero';
 import { AuthModal } from '@/components/AuthModal';
 import { TopUpModal } from '@/components/TopUpModal';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { MeteorShower } from '@/components/MeteorShower';
 
 export default function HomePage() {
   const [user, setUser] = useState<PublicUser | null>(null);
@@ -117,7 +119,8 @@ export default function HomePage() {
         : 'text-amber-400 border-amber-500/40 bg-amber-500/10';
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-gotocodes-grid text-neutral-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-gotocodes-grid text-neutral-100">
+      <MeteorShower />
       <Navbar
         user={user}
         onOpenAuth={(tab = 'signup') => {
@@ -515,8 +518,26 @@ export default function HomePage() {
         </ScrollReveal>
       </main>
 
-      <footer className="border-t border-white/10 py-8 text-center font-poppins text-xs text-neutral-400">
-        <p>Made for job seekers by Sid</p>
+      <footer className="border-t border-white/10 px-4 py-8 text-center font-poppins text-xs text-neutral-400">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-400">
+            <span>What! You&apos;re not in the goto-gang? Become a member today </span>
+            <a
+              href="https://gotocodes.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="relative inline-flex items-center gap-1 overflow-hidden rounded-md border border-white/15 bg-[#121216] px-2.5 py-1 text-[11px] font-semibold hover:border-white/35 hover:bg-white/10 transition-colors"
+            >
+              <span
+                aria-hidden="true"
+                className="animate-btn-flash pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+              />
+              <span className="animate-text-shimmer relative z-10">GotoCodes</span>
+              <ExternalLink className="relative z-10 h-2.5 w-2.5 text-neutral-300 opacity-80" />
+            </a>
+          </div>
+          <p className="text-neutral-500">Crafted for job hunters by Sid 🤍</p>
+        </div>
       </footer>
 
       <AuthModal

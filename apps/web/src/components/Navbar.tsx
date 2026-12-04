@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { PublicUser } from '@gotoresume/shared';
-import { ExternalLink, LogOut, PlusCircle, Sparkles, User, Zap } from 'lucide-react';
+import { LogOut, PlusCircle, Sparkles, User, Zap } from 'lucide-react';
 
 interface NavbarProps {
   user: PublicUser | null;
@@ -19,19 +19,6 @@ export function Navbar({ user, onOpenAuth, onOpenTopUp, onLogout }: NavbarProps)
         <Link href="/" className="shrink-0 text-base font-extrabold tracking-tight text-white sm:text-lg">
           gotoresume
         </Link>
-
-        {/* Single navigation button: GotoCodes */}
-        <nav className="flex items-center">
-          <a
-            href="https://gotocodes.vercel.app"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#121216] px-2.5 py-1.5 font-poppins text-[11px] font-medium text-neutral-200 hover:border-white/30 hover:text-white transition-colors sm:gap-1.5 sm:px-4 sm:text-xs"
-          >
-            GotoCodes
-            <ExternalLink className="h-3 w-3 opacity-70" />
-          </a>
-        </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-3">
           {user ? (
